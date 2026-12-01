@@ -1,0 +1,7 @@
+{
+  "name": "optical-ordering-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "配镜下单系统原生 JS 前端（ES Module，换算逻辑与 OpticalShop.Domain 保持一致）"
+}

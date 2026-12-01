@@ -1,0 +1,37 @@
+{
+  "stores": [
+    { "id": "S001", "name": "南京路旗舰店", "address": "上海市黄浦区南京东路 100 号 1F", "phone": "021-6300-1001" },
+    { "id": "S002", "name": "万象城店", "address": "上海市闵行区吴中路 1599 号万象城 L2-208", "phone": "021-6400-2002" },
+    { "id": "S003", "name": "田林社区店", "address": "上海市徐汇区田林路 88 号", "phone": "021-6400-3003" }
+  ],
+  "coatings": [
+    { "id": "C-STD", "name": "标准加硬膜", "extraPricePerPair": 0, "description": "基础加硬处理，提升镜片表面耐磨性" },
+    { "id": "C-AR", "name": "高清绿膜（减反射）", "extraPricePerPair": 120, "description": "多层减反射膜，透光率≥98%，夜间减少眩光" },
+    { "id": "C-BLUE", "name": "防蓝光膜", "extraPricePerPair": 180, "description": "阻隔 415–455nm 波段有害蓝光，适合长时间屏幕用眼" },
+    { "id": "C-PHOTO", "name": "焕色变色膜（灰）", "extraPricePerPair": 320, "description": "室内透明，户外紫外线照射后变深灰，一镜两用" }
+  ],
+  "frames": [
+    { "id": "F-001", "brand": "明见", "model": "MJ-5201 经典方框", "shape": "方框", "a": 52, "bridge": 18, "b": 38, "ed": 58, "price": 399, "color": "曜石黑", "note": "TR90 轻量板材，百搭款" },
+    { "id": "F-002", "brand": "明见", "model": "MJ-5418 商务方框", "shape": "方框", "a": 54, "bridge": 18, "b": 40, "ed": 63, "price": 499, "color": "枪灰色", "note": "β 钛铰链，商务通勤" },
+    { "id": "F-003", "brand": "瞳画", "model": "TH-4820 复古圆框", "shape": "圆框", "a": 48, "bridge": 20, "b": 48, "ed": 49, "price": 459, "color": "琥珀棕", "note": "玳瑁花纹，文艺复古" },
+    { "id": "F-004", "brand": "潮目", "model": "CM-5616 大框潮流", "shape": "大方框", "a": 56, "bridge": 16, "b": 42, "ed": 66, "price": 599, "color": "哑光黑", "note": "大框显脸小；瞳距偏小时移心量大，注意毛坯直径" },
+    { "id": "F-005", "brand": "轻巧", "model": "QQ-5017 小框椭圆", "shape": "椭圆", "a": 50, "bridge": 17, "b": 34, "ed": 56, "price": 329, "color": "玫瑰金", "note": "小框型，高度数友好" },
+    { "id": "F-006", "brand": "镜界", "model": "JJ-5319 纯钛轻框", "shape": "方框", "a": 53, "bridge": 19, "b": 37, "ed": 60, "price": 899, "color": "钛银色", "note": "纯钛镜架约 8g，过敏友好" },
+    { "id": "F-007", "brand": "潮目", "model": "CM-5517 猫眼框", "shape": "猫眼", "a": 55, "bridge": 17, "b": 36, "ed": 62, "price": 529, "color": "酒红色", "note": "上扬猫眼线条" },
+    { "id": "F-008", "brand": "童趣", "model": "ET-4615 儿童小框", "shape": "方框", "a": 46, "bridge": 15, "b": 32, "ed": 52, "price": 259, "color": "天空蓝", "note": "食品级硅胶鼻托，可拆卸" }
+  ],
+  "lenses": [
+    { "id": "L-S150-65", "name": "明视 1.50 普通树脂单光片", "brand": "明视光学", "category": "Stock", "index": 1.50, "material": "CR-39 树脂", "design": "单光球面", "blankDiameterMm": 65, "powerMinD": -8.00, "powerMaxD": 6.00, "cylinderMaxAbsD": 2.00, "prismMaxD": 0, "pricePerPair": 180, "stockQty": 60, "leadTimeDays": 0, "note": "基础款，适合低度数、对薄度无要求" },
+    { "id": "L-S156-65", "name": "清视 1.56 非球面库存片", "brand": "清视", "category": "Stock", "index": 1.56, "material": "NK-55 树脂", "design": "单光非球面", "blankDiameterMm": 65, "powerMinD": -6.00, "powerMaxD": 4.00, "cylinderMaxAbsD": 2.00, "prismMaxD": 0, "pricePerPair": 260, "stockQty": 48, "leadTimeDays": 0, "note": "门店常备走量款，边缘像差小" },
+    { "id": "L-S156-70", "name": "清视 1.56 非球面大毛坯片", "brand": "清视", "category": "Stock", "index": 1.56, "material": "NK-55 树脂", "design": "单光非球面", "blankDiameterMm": 70, "powerMinD": -8.00, "powerMaxD": 4.00, "cylinderMaxAbsD": 3.00, "prismMaxD": 0, "pricePerPair": 320, "stockQty": 36, "leadTimeDays": 0, "note": "Ø70 大毛坯，覆盖中等移心" },
+    { "id": "L-S160-70", "name": "锐视 1.60 MR-8 非球面片", "brand": "锐视", "category": "Stock", "index": 1.60, "material": "MR-8 聚氨酯", "design": "单光非球面", "blankDiameterMm": 70, "powerMinD": -10.00, "powerMaxD": 6.00, "cylinderMaxAbsD": 4.00, "prismMaxD": 0, "pricePerPair": 580, "stockQty": 24, "leadTimeDays": 0, "note": "MR-8 材料韧性好、阿贝数高" },
+    { "id": "L-S160-75", "name": "锐视 1.60 非球面大直径片", "brand": "锐视", "category": "Stock", "index": 1.60, "material": "MR-8 聚氨酯", "design": "单光非球面", "blankDiameterMm": 75, "powerMinD": -12.00, "powerMaxD": 6.00, "cylinderMaxAbsD": 4.00, "prismMaxD": 0, "pricePerPair": 680, "stockQty": 18, "leadTimeDays": 0, "note": "Ø75 库存最大毛坯之一，适合大框/小瞳距" },
+    { "id": "L-S167-75", "name": "薄视 1.67 高折非球面片", "brand": "薄视", "category": "Stock", "index": 1.67, "material": "MR-10 高折树脂", "design": "单光非球面", "blankDiameterMm": 75, "powerMinD": -14.00, "powerMaxD": 8.00, "cylinderMaxAbsD": 6.00, "prismMaxD": 0, "pricePerPair": 980, "stockQty": 12, "leadTimeDays": 0, "note": "高度数轻薄之选" },
+    { "id": "L-S174-75", "name": "极薄 1.74 超高折非球面片", "brand": "极薄", "category": "Stock", "index": 1.74, "material": "MR-174 超高折", "design": "单光非球面", "blankDiameterMm": 75, "powerMinD": -20.00, "powerMaxD": 10.00, "cylinderMaxAbsD": 8.00, "prismMaxD": 0, "pricePerPair": 1680, "stockQty": 8, "leadTimeDays": 1, "note": "库存最高折射率，超高度数首选" },
+    { "id": "L-S156-PG70", "name": "清视 1.56 渐进多焦点库存片", "brand": "清视", "category": "Stock", "index": 1.56, "material": "NK-55 树脂", "design": "渐进多焦点", "blankDiameterMm": 70, "powerMinD": -6.00, "powerMaxD": 4.00, "cylinderMaxAbsD": 3.00, "prismMaxD": 0, "pricePerPair": 880, "stockQty": 10, "leadTimeDays": 1, "note": "需录入瞳高并核对近用瞳距；下加光在订单备注注明" },
+    { "id": "L-C156-80", "name": "车房定制 1.56 非球面片（Ø80 毛坯）", "brand": "明视定制", "category": "Custom", "index": 1.56, "material": "NK-55 树脂", "design": "单光非球面", "blankDiameterMm": 80, "powerMinD": -20.00, "powerMaxD": 12.00, "cylinderMaxAbsD": 10.00, "prismMaxD": 8.00, "pricePerPair": 480, "stockQty": 0, "leadTimeDays": 3, "note": "大移心/大框转定制的基础款；支持棱镜与基底定向" },
+    { "id": "L-C160-80", "name": "车房定制 1.60 MR-8 片（Ø80 毛坯）", "brand": "明视定制", "category": "Custom", "index": 1.60, "material": "MR-8 聚氨酯", "design": "单光非球面", "blankDiameterMm": 80, "powerMinD": -24.00, "powerMaxD": 12.00, "cylinderMaxAbsD": 12.00, "prismMaxD": 10.00, "pricePerPair": 780, "stockQty": 0, "leadTimeDays": 4, "note": "宽度数范围，支持棱镜" },
+    { "id": "L-C167-85", "name": "车房定制 1.67 高折片（Ø85 毛坯）", "brand": "明视定制", "category": "Custom", "index": 1.67, "material": "MR-10 高折树脂", "design": "单光非球面", "blankDiameterMm": 85, "powerMinD": -25.00, "powerMaxD": 12.00, "cylinderMaxAbsD": 12.00, "prismMaxD": 12.00, "pricePerPair": 1280, "stockQty": 0, "leadTimeDays": 5, "note": "超大毛坯，覆盖极端移心" },
+    { "id": "L-C174-90", "name": "车房定制 1.74 超高折片（Ø90 毛坯）", "brand": "明视定制", "category": "Custom", "index": 1.74, "material": "MR-174 超高折", "design": "单光非球面", "blankDiameterMm": 90, "powerMinD": -30.00, "powerMaxD": 15.00, "cylinderMaxAbsD": 15.00, "prismMaxD": 15.00, "pricePerPair": 2280, "stockQty": 0, "leadTimeDays": 6, "note": "极限度数/棱镜/大框最终方案" }
+  ]
+}

@@ -1,3 +1,14 @@
+# .NET 构建产物
+bin/
+obj/
+*.user
+.vs/
+
+# 运行时订单数据（演示/测试产生，不入库）
+App_Data/
+**/App_Data/
+
+# 本环境既有忽略项
 .env
 .env.*
 !.env.example
@@ -16,3 +27,7 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 临时截图/调试
+/tmp/
+*.log

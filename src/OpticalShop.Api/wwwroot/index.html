@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>明视连锁 · 配镜下单系统</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7a78'/%3E%3Ccircle cx='11' cy='16' r='6' fill='none' stroke='white' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='16' r='6' fill='none' stroke='white' stroke-width='2.4'/%3E%3Cpath d='M17 16h0' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+        <circle cx="10.5" cy="16" r="7" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="22.5" cy="16" r="7" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M17.5 16h-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M3.5 14 1 11M29 14l2.5-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <div class="brand-text">
+      <h1><span class="title-full">明视连锁 · 配镜下单系统</span><span class="title-short">配镜下单</span></h1>
+      <p>验光处方录入 · 正负柱镜等价换算 · 移心毛坯测算 · 库存/定制片匹配</p>
+    </div>
+    <nav class="topbar-nav">
+      <a class="nav-link" href="orders.html" title="查看历史订单">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        订单查询
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="form-column">
+
+    <!-- 步骤 1：门店与顾客 -->
+    <section class="card" aria-labelledby="h-customer">
+      <div class="card-head">
+        <span class="step-no">1</span>
+        <div>
+          <h2 id="h-customer">门店与顾客</h2>
+          <p>选择连锁门店，登记顾客与验光师信息</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="storeId">下单门店</label>
+          <select id="storeId" class="input"></select>
+        </div>
+        <div class="field">
+          <label for="customerName">顾客姓名 *</label>
+          <div class="input-wrap no-unit">
+            <input id="customerName" class="input" type="text" placeholder="如：张小明（散客填“散客”）" autocomplete="name">
+          </div>
+        </div>
+        <div class="field">
+          <label for="customerPhone">联系电话</label>
+          <div class="input-wrap no-unit">
+            <input id="customerPhone" class="input" type="tel" placeholder="选填" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="optometrist">验光师</label>
+          <div class="input-wrap no-unit">
+            <input id="optometrist" class="input" type="text" placeholder="如：李验光">
+          </div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="remark">订单备注（选填）</label>
+        <textarea id="remark" class="input" rows="2" placeholder="渐进片请注明下加光 ADD 与近用瞳距；其他加工/取件特殊要求也写在这里"></textarea>
+      </div>
+    </section>
+
+    <!-- 步骤 2：验光处方 -->
+    <section class="card" aria-labelledby="h-rx">
+      <div class="card-head">
+        <span class="step-no">2</span>
+        <div>
+          <h2 id="h-rx">双眼验光处方</h2>
+          <p>录入球镜 / 柱镜 / 轴位 / 棱镜与瞳距；支持负柱、正柱两种写法，切换即自动等价互换</p>
+        </div>
+      </div>
+
+      <div class="notation-bar">
+        <div class="seg" role="tablist" aria-label="柱镜写法">
+          <button type="button" class="seg-btn active" id="notationMinus" data-notation="minus" role="tab" aria-selected="true">负柱镜写法 S / −C × A</button>
+          <button type="button" class="seg-btn" id="notationPlus" data-notation="plus" role="tab" aria-selected="false">正柱镜写法 S / +C × A</button>
+        </div>
+        <p class="notation-hint" id="notationHint">按验光单原文录入：负柱写法柱镜为负值（如 −1.50）。切换写法时，球镜、柱镜符号与轴位会按光学公式整体换算，两种写法完全等价。</p>
+      </div>
+
+      <div class="eyes-grid">
+        <!-- 右眼 OD -->
+        <article class="eye-card" data-eye="OD">
+          <div class="eye-card-head">
+            <span class="eye-tag">OD</span>
+            <span class="eye-title">右眼</span>
+            <span class="eq-badge ok" id="od-eq-badge">等价校验</span>
+          </div>
+          <div class="eye-fields">
+            <div class="field">
+              <label for="od-sphere">球镜 S</label>
+              <span class="input-wrap"><input id="od-sphere" class="input rx-input" type="number" step="0.25" min="-20" max="20" value="-3.00"><span class="unit">D</span></span>
+            </div>
+            <div class="field">
+              <label for="od-cylinder">柱镜 C</label>
+              <span class="input-wrap"><input id="od-cylinder" class="input rx-input" type="number" step="0.25" min="-20" max="20" value="-1.50"><span class="unit">D</span></span>
+            </div>
+            <div class="field">
+              <label for="od-axis">轴位 A</label>
+              <span class="input-wrap"><input id="od-axis" class="input rx-input" type="number" step="1" min="0" max="180" value="10"><span class="unit">°</span></span>
+            </div>
+            <div class="field">
+              <label for="od-prism">棱镜度</label>
+              <span class="input-wrap"><input id="od-prism" class="input rx-input" type="number" step="0.25" min="0" max="20" value="0"><span class="unit">Δ</span></span>
+            </div>
+            <div class="field full">
+              <label for="od-base">棱镜基底方向</label>
+              <select id="od-base" class="input rx-input">
+                <option value="None">无棱镜</option>
+                <option value="Up">基底朝上 BU</option>
+                <option value="Down">基底朝下 BD</option>
+                <option value="In">基底朝内 BI（鼻侧）</option>
+                <option value="Out">基底朝外 BO（颞侧）</option>
+              </select>
+            </div>
+          </div>
+          <div class="eq-box" id="od-eq"></div>
+        </article>
+
+        <!-- 左眼 OS -->
+        <article class="eye-card" data-eye="OS">
+          <div class="eye-card-head">
+            <span class="eye-tag">OS</span>
+            <span class="eye-title">左眼</span>
+            <span class="eq-badge ok" id="os-eq-badge">等价校验</span>
+          </div>
+          <div class="eye-fields">
+            <div class="field">
+              <label for="os-sphere">球镜 S</label>
+              <span class="input-wrap"><input id="os-sphere" class="input rx-input" type="number" step="0.25" min="-20" max="20" value="-2.75"><span class="unit">D</span></span>
+            </div>
+            <div class="field">
+              <label for="os-cylinder">柱镜 C</label>
+              <span class="input-wrap"><input id="os-cylinder" class="input rx-input" type="number" step="0.25" min="-20" max="20" value="-1.25"><span class="unit">D</span></span>
+            </div>
+            <div class="field">
+              <label for="os-axis">轴位 A</label>
+              <span class="input-wrap"><input id="os-axis" class="input rx-input" type="number" step="1" min="0" max="180" value="175"><span class="unit">°</span></span>
+            </div>
+            <div class="field">
+              <label for="os-prism">棱镜度</label>
+              <span class="input-wrap"><input id="os-prism" class="input rx-input" type="number" step="0.25" min="0" max="20" value="0"><span class="unit">Δ</span></span>
+            </div>
+            <div class="field full">
+              <label for="os-base">棱镜基底方向</label>
+              <select id="os-base" class="input rx-input">
+                <option value="None">无棱镜</option>
+                <option value="Up">基底朝上 BU</option>
+                <option value="Down">基底朝下 BD</option>
+                <option value="In">基底朝内 BI（鼻侧）</option>
+                <option value="Out">基底朝外 BO（颞侧）</option>
+              </select>
+            </div>
+          </div>
+          <div class="eq-box" id="os-eq"></div>
+        </article>
+      </div>
+
+      <!-- 瞳距 / 瞳高 -->
+      <div class="pd-block">
+        <div class="field-label">瞳距 PD 与瞳高（选填单眼值）</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pd-total">总瞳距 PD *</label>
+            <span class="input-wrap"><input id="pd-total" class="input" type="number" step="0.5" min="30" max="90" value="64"><span class="unit">mm</span></span>
+          </div>
+          <div class="field">
+            <label for="pd-r">右眼单眼瞳距</label>
+            <span class="input-wrap"><input id="pd-r" class="input" type="number" step="0.5" min="15" max="50" placeholder="默认 总PD/2"><span class="unit">mm</span></span>
+          </div>
+          <div class="field">
+            <label for="pd-l">左眼单眼瞳距</label>
+            <span class="input-wrap"><input id="pd-l" class="input" type="number" step="0.5" min="15" max="50" placeholder="默认 总PD/2"><span class="unit">mm</span></span>
+          </div>
+          <div class="field">
+            <label for="ph-r">右眼瞳高（自镜圈下缘）</label>
+            <span class="input-wrap"><input id="ph-r" class="input" type="number" step="0.5" min="0" max="60" placeholder="选填，如 20"><span class="unit">mm</span></span>
+          </div>
+          <div class="field">
+            <label for="ph-l">左眼瞳高（自镜圈下缘）</label>
+            <span class="input-wrap"><input id="ph-l" class="input" type="number" step="0.5" min="0" max="60" placeholder="选填，如 20"><span class="unit">mm</span></span>
+          </div>
+        </div>
+        <p class="hint">轴位以 180° 为周期：<strong>0° 与 180° 是同一条水平子午线</strong>，系统按圆环处理，179° 与 1° 仅相差 2°。单眼瞳距留空时按总瞳距对半分配；瞳高用于垂直移心测算（配渐进片建议录入）。</p>
+      </div>
+    </section>
+
+    <!-- 步骤 3：选镜框 -->
+    <section class="card" aria-labelledby="h-frame">
+      <div class="card-head">
+        <span class="step-no">3</span>
+        <div>
+          <h2 id="h-frame">选择镜框</h2>
+          <p>镜框尺寸 A（镜圈宽）□ DBL（鼻梁宽）、B（镜圈高）、ED（有效直径）参与移心与毛坯计算</p>
+        </div>
+      </div>
+      <div id="frameGrid" class="frame-grid" aria-label="镜框列表">
+        <p class="hint">镜框规格加载中…</p>
+      </div>
+    </section>
+
+    <!-- 步骤 4：移心与毛坯 -->
+    <section class="card" aria-labelledby="h-calc">
+      <div class="card-head">
+        <span class="step-no">4</span>
+        <div>
+          <h2 id="h-calc">移心量与所需毛坯直径</h2>
+          <p>移心 eH =（A + DBL）/ 2 − 单眼瞳距；所需毛坯 D = ED + 2·√(eH² + eV²)</p>
+        </div>
+      </div>
+      <div id="routingBanner"></div>
+      <div class="table-wrap">
+        <table class="metric-table" id="calcTable">
+          <thead>
+            <tr>
+              <th>眼别</th><th>单眼瞳距</th><th>几何中心半距<br>(A+DBL)/2</th>
+              <th>水平移心 eH</th><th>垂直移心 eV</th><th>移心模</th><th>所需毛坯 D</th>
+            </tr>
+          </thead>
+          <tbody id="calcBody">
+            <tr><td colspan="7" class="hint" style="text-align:center">选择镜框后自动计算</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="warnings" id="quoteWarnings" hidden></ul>
+    </section>
+
+    <!-- 步骤 5：镜片 -->
+    <section class="card" aria-labelledby="h-lens">
+      <div class="card-head">
+        <span class="step-no">5</span>
+        <div>
+          <h2 id="h-lens">可下单镜片</h2>
+          <p>按双眼度数、柱镜、棱镜与所需毛坯直径匹配规格表；灰色卡片为不可下单并注明原因</p>
+        </div>
+      </div>
+      <div id="formErrors" class="error-box" hidden></div>
+      <div id="lensList" class="lens-grid">
+        <p class="hint">处方与镜框确定后，这里列出全部匹配镜片…</p>
+      </div>
+      <p class="hint">规则：所需毛坯超过某库存片毛坯规格即该规格不可用；超过库存片最大毛坯（本表 Ø75mm）或处方含棱镜/超规格光度时，<strong>自动转定制片</strong>（车房按处方生产）。</p>
+    </section>
+
+    <!-- 规则说明 -->
+    <details class="card rules-card">
+      <summary>换算与计算规则说明（测试覆盖见 README）</summary>
+      <div class="rules-body">
+        <p><strong>正负柱镜互换</strong>（设负柱写法为 S / C × A，C ≤ 0）：</p>
+        <formula>正柱：S⁺ = S + C；C⁺ = −C；A⁺ = (A + 90) mod 180
+反算：S⁻ = S⁺ + C⁺；C⁻ = −C⁺；A⁻ = (A⁺ − 90) mod 180</formula>
+        <p>等价性用独立的子午线功率公式交叉验证：<code>P(θ) = S + C·sin²(θ − A)</code>，两种写法在 0°–179° 每条子午线上功率差均小于 1e-8 D。</p>
+        <p><strong>轴位边界</strong>：轴位按 180° 取模，0°≡180°；换算后轴位同样取模（179+90→89，1+90→91，180+90→90）。</p>
+        <p><strong>移心与毛坯</strong>：</p>
+        <formula>FCD = A + DBL（镜架几何中心距）
+eH = FCD/2 − PD单眼（鼻侧移心为正）
+eV = 瞳高 − B/2（未录瞳高取 0）
+D所需 = ED + 2·√(eH² + eV²)</formula>
+        <p>将 D所需 与镜片规格表的 <code>blankDiameterMm</code> 比较：毛坯不足、主子午度超出度数范围、|C| 超柱镜上限、棱镜超上限或库存为 0 的规格判定不可下单；下单时服务端会用 C# 领域逻辑重新校验并计价。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 订单摘要 -->
+  <aside class="summary-col">
+    <div class="card summary-card">
+      <h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+        订单摘要
+      </h3>
+      <div class="sum-row"><span class="k">门店</span><span class="v" id="sumStore">—</span></div>
+      <div class="sum-row"><span class="k">顾客</span><span class="v" id="sumCustomer">—</span></div>
+      <div class="sum-row"><span class="k">镜框</span><span class="v" id="sumFrame">请选择</span></div>
+      <div class="sum-row"><span class="k">镜片</span><span class="v" id="sumLens">请选择</span></div>
+      <div class="sum-row">
+        <span class="k">膜层</span>
+        <span class="v" style="flex:1; display:flex; justify-content:flex-end">
+          <select id="coatingId" class="input" aria-label="膜层选项"></select>
+        </span>
+      </div>
+      <hr class="sum-divider">
+      <div class="sum-row"><span class="k">镜框金额</span><span class="v" id="sumFramePrice">—</span></div>
+      <div class="sum-row"><span class="k">镜片金额（每副）</span><span class="v" id="sumLensPrice">—</span></div>
+      <div class="sum-row"><span class="k">膜层加价</span><span class="v" id="sumCoatingPrice">—</span></div>
+      <div class="sum-total"><span class="k">合计</span><span class="v" id="sumTotal">¥0.00</span></div>
+      <button type="button" id="submitOrder" class="btn btn-primary">提交配镜订单</button>
+      <p class="summary-note">提交后由服务端重新校验处方、匹配与价格；订单可在“订单查询”页查看</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="page-footer">
+  明视连锁配镜下单系统 · C# ASP.NET Core 后端 + 原生 JavaScript 页面 · 光学换算与匹配逻辑均有自动化测试覆盖
+</footer>
+
+<!-- 下单成功弹窗 -->
+<div class="modal-overlay" id="successModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-icon">✓</div>
+    <h2 id="successTitle">订单提交成功</h2>
+    <p>订单号 <span class="order-id" id="successOrderId"></span></p>
+    <div class="modal-details" id="successDetails"></div>
+    <div class="modal-actions">
+      <a class="btn btn-primary" href="orders.html">查看订单列表</a>
+      <button type="button" class="btn btn-ghost" id="continueNewOrder">继续录入下一单</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

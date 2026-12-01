@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OpticalShop.Api/OpticalShop.Api.csproj" />
+    <Project Path="src/OpticalShop.Domain/OpticalShop.Domain.csproj" />
+    <Project Path="src/OpticalShop.SelfTests/OpticalShop.SelfTests.csproj" />
+  </Folder>
+</Solution>
